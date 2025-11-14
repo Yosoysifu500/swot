@@ -1,10 +1,15 @@
+import korlibs.korge.gradle.*
+
 group = "swot"
 version = "0.1"
 
 plugins {
-    kotlin("jvm") version "2.0.20" apply true
+    alias(libs.plugins.korge)
+}
 
-    id("application")
+korge {
+    id = "com.example.game"
+    targetJvm()
 }
 
 repositories {
@@ -14,10 +19,11 @@ repositories {
 dependencies {
     implementation(kotlin("stdlib"))
     testImplementation("junit", "junit", "4.13.2")
+    add("commonMainApi", "com.soywiz.korlibs.korge:korge:6.0.0-SNAPSHOT")
 }
 
 application {
-    mainClass.set("swot.CompilerKt")
+    mainClass.set("com.example.game.MainKt")
 }
 
 tasks.withType<Test> {
